@@ -6,10 +6,10 @@ Live prototype: https://halejon42.github.io/CloneCat/ (basics only: `/basics.htm
 
 ## How it works
 
-- **Capture:** live camera (`getUserMedia` + `MediaRecorder`, front or back, up to 15 s) or any video file.
+- **Capture:** hands-free. Tap Go, and the live pose tracker waits until your whole body (or your face, in close-up mode) is in frame for a second, counts down out loud, records 10 s and beeps. Or use any video file.
 - **Body:** MediaPipe Pose Landmarker (full model), run frame by frame at 30 Hz, then smoothed with a zero-lag Gaussian.
 - **Face:** each frame, a zoomed square crop around the head goes to MediaPipe Face Landmarker. Blendshapes drive blinks, mouth, smile and brows. Landmarks drive head turn.
-- **Characters:** four 2D cartoons drawn on canvas (Mochi the cat, Bolt the robot, Pickle the dinosaur, Boo the ghost) and three lifelike 3D figures in three.js (a wooden mannequin, marble, terracotta), driven by the pose world landmarks.
+- **Characters:** four 2D cartoons drawn on canvas (Mochi the cat, Bolt the robot, Pickle the dinosaur, Boo the ghost) four furry 3D cats (shell-rendered fur: Marmalade, Smokey, Domino, Suki) and three 3D statues (wood mannequin, marble, terracotta), all built in code in three.js and driven by the pose world landmarks. Moving around the room carries into 3D: sideways travel from the hips' position in frame, toward/away from the body's apparent size.
 - **Output:** the stage or a "You as…" collage of every character is recorded with `MediaRecorder` and saved or shared.
 
 Everything runs on the phone. No video leaves the device.
